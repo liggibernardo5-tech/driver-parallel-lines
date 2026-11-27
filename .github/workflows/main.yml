@@ -11,11 +11,24 @@ jobs:
       - name: Scarica codice
         uses: actions/checkout@v4
 
+      - name: Estrai zip se presente
+        run: |
+          if (Test-Path "DPLHook-master.zip") {
+            Expand-Archive -Path "DPLHook-master.zip" -DestinationPath . -Force
+          }
+
       - name: Configura MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Compila soluzione x86
-        run: msbuild DPLHook.sln /p:Configuration=Release /p:Platform=Win32
+      - name: Trova e compila soluzione x86
+        run: |
+          $sln = Get-ChildItem -Recurse -Filter *.sln | Select-Object -First 1
+          if ($null -eq $sln) {
+            Write-Error "Nessun file .sln trovato nella repository!"
+            exit 1
+          }
+          Write-Host "Compilazione di:" $sln.FullName
+          msbuild $sln.FullName /p:Configuration=Release /p:Platform=Win32
 
       - name: Carica file compilato
         uses: actions/upload-artifact@v4
