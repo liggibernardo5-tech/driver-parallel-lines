@@ -1,4 +1,4 @@
-name: Build DPLHook
+ name: Build DPLHook
 
 on:
   workflow_dispatch:
