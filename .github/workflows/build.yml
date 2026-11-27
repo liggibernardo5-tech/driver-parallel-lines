@@ -1,6 +1,7 @@
- name: Build DPLHook
+name: Build DPLHook
 
 on:
+  push:
   workflow_dispatch:
 
 jobs:
